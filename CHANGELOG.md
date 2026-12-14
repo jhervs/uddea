@@ -7,6 +7,22 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). C
 ### Pendiente
 - Extras: Mentoría, Formación y Encuentros.
 
+## [0.7.1] · Mejoras tras la revisión del equipo
+
+### Añadido
+- **Conversación en la Mesa de trabajo:** el título y el contador de comentarios abren la publicación y muestran sus comentarios de ejemplo (`comentarios` en `js/datos.js`). «Responder» abre la conversación y el formulario.
+- **Verificación de entrada** (`Confianza.verificacionEntrada`): perfil completo (resumen, 3 competencias, idiomas, formación) más CV subido da nivel **Básica** a quien aún no tiene avales, suficiente para becas y prácticas. Botón «Subir CV (demo)» en Mi perfil.
+- **Puesto visible:** etiqueta de rol con color propio en la cabecera del perfil y en las tarjetas de la Red (`rolTagHTML` en `js/utilidades.js`).
+- **Explicaciones:** «¿Cómo funciona La Temporada?» define Temporada, Mercado y Convocatoria, y la tarjeta de Convocatoria empieza con «¿Qué es?».
+
+### Cambiado
+- El número de respuestas de cada publicación sale ahora de sus comentarios de ejemplo.
+- «¿Cómo se calcula?» explica que el nivel Básica también se obtiene por verificación de entrada.
+
+### Pendiente de validar con UDDEA
+- Si existe una progresión de puestos (por ejemplo, analista antes que directivo) que deba reflejarse en las oportunidades.
+- Si el tiempo de uso y las interacciones útiles deben contar para la confianza (no incluido en esta versión).
+
 ## [0.7.0] · Bloque 4: Oportunidades
 
 ### Añadido

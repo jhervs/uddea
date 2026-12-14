@@ -243,6 +243,7 @@ const DATOS = {
      tipo: necesidad | oferta | analisis | pregunta | movimiento | evento
      autor: id de profesional, o "uddea" para el equipo de UDDEA
      roles: a quién le interesa (para ordenar por relevancia)
+     comentarios: conversación de ejemplo (v0.7.1); respuestas = su número
   -------------------------------------------------------- */
   publicaciones: [
     {
@@ -250,48 +251,80 @@ const DATOS = {
       titulo: "Buscamos analista de rendimiento para el primer equipo",
       texto: "Necesitamos incorporar un analista para la segunda vuelta. Valoramos experiencia en informes de rival y trabajo con cuerpo técnico.",
       roles: ["Análisis de rendimiento"], oportunidad: "op1", utiles: 18, respuestas: 3,
+      comentarios: [
+        { autor: "p3", fecha: "2026-12-03", texto: "Buen momento para abrir la plaza. ¿Se valorará también la experiencia con datos de eventos o solo vídeo?" },
+        { autor: "p1", fecha: "2026-12-03", texto: "Sobre todo vídeo e informes de rival; los datos de eventos suman, pero no son imprescindibles." },
+        { autor: "p10", fecha: "2026-12-04", texto: "Me interesa. ¿La incorporación sería en enero?" },
+      ],
     },
     {
       id: "pub2", tipo: "pregunta", autor: "p8", fecha: "2026-12-03",
       titulo: "¿Qué indicadores usáis para valorar laterales en Segunda Federación?",
       texto: "Estoy preparando una plantilla de informe y no sé qué pesa más a esta categoría: duelos defensivos, centros o capacidad de repetir esfuerzos.",
-      roles: ["Scouting", "Análisis de rendimiento"], utiles: 12, respuestas: 4,
+      roles: ["Scouting", "Análisis de rendimiento"], utiles: 12, respuestas: 3,
+      comentarios: [
+        { autor: "p3", fecha: "2026-12-03", texto: "En Segunda Federación pesaría más la capacidad de repetir esfuerzos: la categoría es muy física." },
+        { autor: "p6", fecha: "2026-12-03", texto: "Duelos defensivos primero; los centros dependen mucho del sistema de cada equipo." },
+        { autor: "p5", fecha: "2026-12-04", texto: "Yo lo combino con minutos jugados: el vídeo solo no da la foto completa." },
+      ],
     },
     {
       id: "pub3", tipo: "analisis", autor: "p3", fecha: "2026-12-02",
       titulo: "Cómo medimos la presión tras pérdida solo con vídeo",
       texto: "Comparto el método que usamos sin datos de tracking: tres indicadores, cómo etiquetarlos y una plantilla para el cuerpo técnico.",
-      roles: ["Análisis de rendimiento", "Entrenador/a"], adjunto: "Plantilla de análisis (ejemplo)", utiles: 31, respuestas: 6,
+      roles: ["Análisis de rendimiento", "Entrenador/a"], adjunto: "Plantilla de análisis (ejemplo)", utiles: 31, respuestas: 3,
+      comentarios: [
+        { autor: "p5", fecha: "2026-12-02", texto: "La plantilla me sirve. La voy a probar con nuestro cuerpo técnico." },
+        { autor: "p8", fecha: "2026-12-02", texto: "¿Cuántos partidos usáis para que el indicador sea fiable?" },
+        { autor: "p3", fecha: "2026-12-03", texto: "Con cinco o seis partidos ya se ve una tendencia estable." },
+      ],
     },
     {
       id: "pub4", tipo: "movimiento", autor: "p5", club: "c4", fecha: "2026-12-01",
       titulo: "Nueva etapa en SD Cantábrica",
       texto: "Me incorporo como primer entrenador. Gracias a quienes me habéis avalado estos años.",
       roles: ["Entrenador/a", "Dirección deportiva"], utiles: 9, respuestas: 2,
+      comentarios: [
+        { autor: "p6", fecha: "2026-12-01", texto: "Enhorabuena por la nueva etapa." },
+        { autor: "p9", fecha: "2026-12-02", texto: "Merecido. Mucha suerte." },
+      ],
     },
     {
       id: "pub5", tipo: "evento", autor: "uddea", fecha: "2026-11-30",
       titulo: "Encuentro online: el mercado de invierno desde la secretaría técnica",
       texto: "Sesión de preguntas abiertas con dos secretarías técnicas de Primera y Segunda Federación.",
       roles: ["Secretaría técnica", "Dirección deportiva", "Scouting"], evento: "e1", utiles: 22, respuestas: 0,
+      comentarios: [],
     },
     {
       id: "pub6", tipo: "oferta", autor: "p2", club: "c2", fecha: "2026-11-29",
       titulo: "Plaza de scout para mercado nacional",
       texto: "Abrimos una plaza de scout a tiempo parcial con foco en Tercera Federación y juveniles.",
-      roles: ["Scouting"], oportunidad: "op2", utiles: 14, respuestas: 5,
+      roles: ["Scouting"], oportunidad: "op2", utiles: 14, respuestas: 2,
+      comentarios: [
+        { autor: "p5", fecha: "2026-11-30", texto: "¿Se pide carnet de conducir para los desplazamientos?" },
+        { autor: "p2", fecha: "2026-11-30", texto: "Se valora, pero no es obligatorio." },
+      ],
     },
     {
       id: "pub7", tipo: "necesidad", autor: "p7", club: "c5", fecha: "2026-11-28",
       titulo: "Entrenador/a de porteros para el Juvenil A",
       texto: "Buscamos perfil con experiencia en fútbol base y metodología propia de porteros.",
       roles: ["Entrenador/a", "Coordinación de cantera"], oportunidad: "op4", utiles: 7, respuestas: 1,
+      comentarios: [
+        { autor: "p6", fecha: "2026-11-29", texto: "En cantera yo valoraría que el perfil tenga metodología propia de formación de porteros." },
+      ],
     },
     {
       id: "pub8", tipo: "pregunta", autor: "p6", fecha: "2026-11-27",
       titulo: "¿Cómo coordináis la metodología entre categorías?",
       texto: "Busco ejemplos de cómo otros clubes mantienen un mismo modelo de juego desde alevines hasta el juvenil.",
-      roles: ["Coordinación de cantera", "Entrenador/a"], utiles: 16, respuestas: 7,
+      roles: ["Coordinación de cantera", "Entrenador/a"], utiles: 16, respuestas: 3,
+      comentarios: [
+        { autor: "p7", fecha: "2026-11-28", texto: "Hacemos una reunión de modelo de juego al inicio de temporada con todos los entrenadores." },
+        { autor: "p5", fecha: "2026-11-28", texto: "Un documento común con principios por categoría ayuda mucho." },
+        { autor: "p9", fecha: "2026-11-29", texto: "Nosotros rotamos a los entrenadores de base por el primer equipo para que vean el modelo." },
+      ],
     },
   ],
 

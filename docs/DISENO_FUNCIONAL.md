@@ -123,7 +123,7 @@ Cada bloque sigue 4 pasos: **definir → diseñar → construir → revisar**. L
 | Nivel | Condición |
 |---|---|
 | 0 · Sin verificar | Ningún punto |
-| 1 · Básica | Algún punto |
+| 1 · Básica | Algún punto, o verificación de entrada (perfil completo + CV) si aún no hay avales |
 | 2 · Media | ≥ 50 % de los puntos **y** la etapa actual avalada |
 | 3 · Alta | ≥ 80 % de los puntos **y** todas las etapas avaladas |
 

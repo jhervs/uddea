@@ -79,7 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="perfil-cabecera__datos">
           <p class="antetitulo">${esMio ? "Mi perfil" : "Perfil profesional"}</p>
           <h1 id="perfil-nombre">${esc(p.nombre)}</h1>
-          <p class="perfil-cabecera__rol">${esc(p.rol)} · ${esc(club.nombre)} · ${esc(p.ciudad)}</p>
+          <p class="perfil-cabecera__puesto">${rolTagHTML(p.rol)}</p>
+          <p class="perfil-cabecera__rol">${esc(club.nombre)} · ${esc(p.ciudad)}</p>
           ${p.objetivo ? `<p class="perfil-cabecera__objetivo">${icono("diana")} <span><strong>Objetivo:</strong> ${esc(p.objetivo)}</span></p>` : ""}
           <div class="chips">${insignias}</div>
         </div>
@@ -247,6 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul class="desglose">${desglose}</ul>
 
         ${paso}
+        ${esMio ? entradaHTML(c) : ""}
 
         <details class="como-se-calcula">
           <summary>¿Cómo se calcula?</summary>
@@ -258,12 +260,31 @@ document.addEventListener("DOMContentLoaded", () => {
           </ul>
           <p>Solo puede avalar quien estuvo en ese club en esos años y tiene su perfil verificado.</p>
           <ul>
-            <li><strong>Básica:</strong> algún punto.</li>
+            <li><strong>Básica:</strong> algún punto, o perfil completo con CV si aún no tienes avales.</li>
             <li><strong>Media:</strong> 50 % de los puntos y la etapa actual avalada.</li>
             <li><strong>Alta:</strong> 80 % y toda la trayectoria avalada.</li>
           </ul>
         </details>
       </section>`;
+  }
+
+  /* Verificación de entrada: perfil completo + CV (v0.7.1) */
+  function entradaHTML(c) {
+    const e = c.entrada;
+    const lista = e.campos.map((campo) =>
+      `<li class="${campo.hecho ? "ok" : ""}">${icono(campo.hecho ? "checkCirculo" : "reloj")} <span>${esc(campo.texto)}</span></li>`
+    ).join("");
+    const estado = e.ok
+      ? "Cumples la verificación de entrada: con ella ya se puede postular a becas y prácticas aunque aún no tengas avales."
+      : "Si todavía no tienes avales, completa estos puntos: te dan el nivel Básica y acceso a becas y prácticas.";
+    const boton = e.cv ? "" : `<button class="btn btn--pequeno btn--secundario" type="button" data-accion="subir-cv">Subir CV (demo)</button>`;
+    return `
+      <div class="entrada">
+        <p class="antetitulo">Verificación de entrada</p>
+        <p class="texto-secundario">${estado}</p>
+        <ul class="entrada__lista">${lista}</ul>
+        ${boton}
+      </div>`;
   }
 
   /* Mi perfil: avales que he dado y a quién puedo avalar */
@@ -331,6 +352,10 @@ document.addEventListener("DOMContentLoaded", () => {
         avisar(!activo ? "Ahora apareces como disponible para los clubes" : "Ya no apareces como disponible");
         break;
       }
+      case "subir-cv":
+        Estado.actualizar((e) => { e.perfil.cv = "CV_Alex_Navarro.pdf"; });
+        avisar("Demo: CV subido. Queda registrado en tu verificación de entrada", "verificado");
+        break;
       case "pedir-aval":
         abrirDialogoAval(indice);
         break;

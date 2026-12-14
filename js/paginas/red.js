@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${avatarHTML(p, "l", confianza.nivel >= 2)}
           <div>
             <h3>${esc(p.nombre)}</h3>
-            <p class="perfil-card__rol">${esc(p.rol)}</p>
+            <p class="perfil-card__rol">${rolTagHTML(p.rol)}</p>
             <p class="perfil-card__club">${esc(club.nombre)} · ${esc(p.ciudad)}</p>
           </div>
         </div>

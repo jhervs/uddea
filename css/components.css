@@ -769,3 +769,20 @@ a.perfil-card:hover {
   border-radius: var(--r-s);
   font-size: var(--texto-xs);
 }
+
+/* ===== v0.7.1 · etiqueta de rol con color propio ===== */
+.rol-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+.rol-tag--0 { background: #e6f0f2; color: #0d4a53; border-color: #b9d6db; }   /* Dirección deportiva */
+.rol-tag--1 { background: #eceaf6; color: #3d3480; border-color: #cbc6e6; }   /* Secretaría técnica */
+.rol-tag--2 { background: #fdf1dc; color: #8A5A00; border-color: #f0d49c; }   /* Scouting */
+.rol-tag--3 { background: #e4f3ea; color: #1b6a45; border-color: #b4dcc4; }   /* Análisis de rendimiento */
+.rol-tag--4 { background: #fbe9e7; color: #8a2f22; border-color: #efc2bb; }   /* Entrenador/a */
+.rol-tag--5 { background: #e8eef9; color: #274a86; border-color: #c0d0ee; }   /* Coordinación de cantera */

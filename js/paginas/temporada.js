@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <section class="tarjeta convocatoria ${c.estoyDentro ? "convocatoria--dentro" : ""}" id="convocatoria" aria-labelledby="titulo-convocatoria">
         <p class="antetitulo">Lo que ven los clubes</p>
         <h2 id="titulo-convocatoria">${icono("estrella")} Convocatoria · Jornada ${c.jornada}</h2>
-        <p class="texto-secundario">Cada semana, los clubes ven una lista de perfiles disponibles, de confianza y activos. Es la recompensa principal de La Temporada.</p>
+        <p class="texto-secundario">¿Qué es? Cada semana, los clubes ven una lista de perfiles disponibles, de confianza y activos. Es la recompensa principal de La Temporada: aparecer ahí es que un club te tenga en cuenta.</p>
         <p class="convocatoria__estado">${c.estoyDentro ? `${icono("checkCirculo")} Estás convocado esta jornada` : "Para entrar te falta:"}</p>
         <ul class="criterios">${criterios}</ul>
         <h3 class="antetitulo">Convocados (${c.convocados.length})</h3>
@@ -249,10 +249,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return `
       <details class="tarjeta tarjeta--compacta como-funciona">
         <summary>¿Cómo funciona La Temporada?</summary>
+        <p><strong>La Temporada es el calendario de la comunidad.</strong> Se parece a una temporada de fútbol: primero te preparas, luego compites cada jornada y, cuando se abre el mercado, es el momento de postularte a puestos y becas.</p>
         <ul>
           <li><strong>Pretemporada:</strong> retos de bienvenida para poner el perfil a punto.</li>
           <li><strong>Jornadas:</strong> retos semanales adaptados a tu rol y a tu objetivo.</li>
-          <li><strong>Mercado:</strong> retos especiales en las ventanas de fichajes (invierno y verano).</li>
+          <li><strong>Mercado:</strong> las ventanas de fichajes (invierno y verano). Es cuando más oportunidades se abren y los clubes buscan perfiles; los retos de esta fase se activan entonces.</li>
+          <li><strong>Convocatoria:</strong> cada semana, la lista de perfiles que un club puede ver. Entras si estás disponible, tienes confianza suficiente y has estado activo. Es el premio por cumplir los retos.</li>
           <li><strong>Niveles:</strong> Cantera, Promesa, Titular, Capitán y Referente.</li>
           <li><strong>Racha:</strong> jornadas seguidas cumpliendo algún reto.</li>
           <li>Un reto cumplido <strong>no se pierde</strong>, como un partido ganado.</li>

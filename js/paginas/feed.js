@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let filtro = parametro("filtro") || "todo";
   const respuestasAbiertas = new Set();
+  const conversacionAbierta = new Set(); // publicaciones con la conversación desplegada (v0.7.1)
 
   /* ---------- DATOS ---------- */
 
@@ -231,7 +232,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const mias = misRespuestas(pub);
     const yo = buscarProfesional("yo");
     const abiertas = respuestasAbiertas.has(pub.id);
-    if (!mias.length && !abiertas) return "";
+    const verConversacion = conversacionAbierta.has(pub.id) || abiertas;
+    const semilla = verConversacion ? (pub.comentarios || []) : [];
+    if (!mias.length && !abiertas && !semilla.length) return "";
+
+    const previos = semilla.map((c) => {
+      const autor = buscarProfesional(c.autor);
+      return `
+      <li class="respuesta">
+        ${avatarHTML(autor, "s")}
+        <div><a href="perfil.html?id=${esc(autor.id)}"><strong>${esc(autor.nombre)}</strong></a>
+          <span class="texto-secundario">· ${esc(autor.rol)} · ${esc(fechaRelativa(c.fecha))}</span><p>${esc(c.texto)}</p></div>
+      </li>`;
+    }).join("");
 
     const listado = mias.map((r) => `
       <li class="respuesta">
@@ -249,13 +262,16 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </form>` : "";
 
-    return `<div class="publicacion__respuestas">${listado ? `<ul>${listado}</ul>` : ""}${formulario}</div>`;
+    const todo = previos + listado;
+    return `<div class="publicacion__respuestas">${todo ? `<ul>${todo}</ul>` : ""}${formulario}</div>`;
   }
 
   function tarjetaHTML({ pub, rel }) {
     const tipo = TIPOS[pub.tipo];
     const marcadaUtil = Estado.leer().utiles.includes(pub.id);
-    const respuestas = pub.respuestas + misRespuestas(pub).length;
+    const base = pub.comentarios ? pub.comentarios.length : pub.respuestas;
+    const respuestas = base + misRespuestas(pub).length;
+    const abierta = conversacionAbierta.has(pub.id);
     const esMia = pub.autor === "yo";
 
     return `
@@ -265,7 +281,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="tag-tipo tag-tipo--${pub.tipo}">${icono(tipo.icono)} ${tipo.nombre}</span>
         </header>
 
-        <h2 class="publicacion__titulo" id="titulo-${pub.id}">${esc(pub.titulo)}</h2>
+        <h2 class="publicacion__titulo" id="titulo-${pub.id}">
+          <button class="publicacion__enlace" type="button" data-accion="conversacion" data-id="${pub.id}" aria-expanded="${abierta}">${esc(pub.titulo)}</button>
+        </h2>
         ${pub.texto ? `<p class="publicacion__texto">${esc(pub.texto)}</p>` : ""}
         ${pub.adjunto ? `<p class="adjunto">${icono("libro")} ${esc(pub.adjunto)}</p>` : ""}
         ${pub.oportunidad ? oportunidadHTML(pub) : ""}
@@ -278,7 +296,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ${icono("estrella")} Útil <span>${contarUtiles(pub)}</span>
           </button>`}
           ${accionPrincipalHTML(pub)}
-          <span class="texto-secundario publicacion__respuestas-num">${icono("mensaje")} ${respuestas}</span>
+          <button class="publicacion__comentarios" type="button" data-accion="conversacion" data-id="${pub.id}" aria-expanded="${abierta}">
+            ${icono("mensaje")} ${respuestas} ${respuestas === 1 ? "comentario" : "comentarios"} · ${abierta ? "Ocultar" : "Ver"}
+          </button>
           <details class="por-que">
             <summary>¿Por qué lo veo?</summary>
             <ul>${rel.motivos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
@@ -476,7 +496,14 @@ document.addEventListener("DOMContentLoaded", () => {
       case "recomendar":
         avisar("Demo: elegirías a alguien de tu red para recomendarle esta oferta");
         break;
+      case "conversacion": {
+        if (conversacionAbierta.has(id)) conversacionAbierta.delete(id);
+        else conversacionAbierta.add(id);
+        repintarTarjeta(id);
+        break;
+      }
       case "responder": {
+        conversacionAbierta.add(id);
         if (respuestasAbiertas.has(id)) respuestasAbiertas.delete(id);
         else respuestasAbiertas.add(id);
         repintarTarjeta(id);

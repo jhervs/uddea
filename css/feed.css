@@ -592,3 +592,26 @@
     flex-shrink: 0;
   }
 }
+
+/* ===== v0.7.1 · conversación de cada publicación ===== */
+.publicacion__enlace {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  display: inline;
+}
+.publicacion__enlace:hover { text-decoration: underline; text-decoration-color: var(--marca-500, #125B65); text-underline-offset: 3px; }
+.publicacion__enlace:focus-visible,
+.publicacion__comentarios:focus-visible { outline: 3px solid var(--marca-500, #125B65); outline-offset: 2px; border-radius: 4px; }
+.publicacion__comentarios {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-claro);
+}
+.publicacion__comentarios:hover { color: var(--marca-700, #0d4a53); text-decoration: underline; }
+.publicacion__comentarios svg { width: 1rem; height: 1rem; flex: none; }

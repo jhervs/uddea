@@ -141,3 +141,10 @@ function avisar(texto, tipo = "") {
 
   setTimeout(() => aviso.remove(), 4000);
 }
+
+
+// Etiqueta de rol con color propio (v0.7.1): se reconoce el puesto de un vistazo
+function rolTagHTML(rol) {
+  const indice = Math.max(0, DATOS.roles.indexOf(rol));
+  return `<span class="rol-tag rol-tag--${indice}">${esc(rol)}</span>`;
+}

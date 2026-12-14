@@ -4,7 +4,7 @@ Prototipo de la comunidad digital de **UDDEA** para profesionales del fútbol: d
 
 Proyecto del reto **ULab UDDEA 2026-27** (Universidad Alfonso X el Sabio), asignatura **Informática 2**.
 
-> **Estado:** versión **0.7 · Bloques 0 a 4 terminados**. Prototipo completo de las tres ideas (Trayectoria verificada, Mesa de trabajo y La Temporada) más Oportunidades. Mentoría, Formación y Encuentros quedan como extra. Recorrido de 5 minutos en [`docs/DISENO_FUNCIONAL.md`](docs/DISENO_FUNCIONAL.md#recorrido-completo-para-la-presentación-unos-5-minutos). Detalle en [`CHANGELOG.md`](CHANGELOG.md).
+> **Estado:** versión **0.7.1 · Bloques 0 a 4 terminados y mejoras de la revisión del equipo**. Prototipo completo de las tres ideas (Trayectoria verificada, Mesa de trabajo y La Temporada) más Oportunidades. Mentoría, Formación y Encuentros quedan como extra. Recorrido de 5 minutos en [`docs/DISENO_FUNCIONAL.md`](docs/DISENO_FUNCIONAL.md#recorrido-completo-para-la-presentación-unos-5-minutos). Detalle en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

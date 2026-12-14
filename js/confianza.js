@@ -31,7 +31,7 @@
 const Confianza = (() => {
   const NIVELES = [
     { nivel: 0, nombre: "Sin verificar", descripcion: "Ninguna etapa avalada todavía." },
-    { nivel: 1, nombre: "Básica", descripcion: "Alguna etapa avalada." },
+    { nivel: 1, nombre: "Básica", descripcion: "Alguna etapa avalada, o perfil completo con CV (verificación de entrada)." },
     { nivel: 2, nombre: "Media", descripcion: "La mitad de los puntos y la etapa actual avalada." },
     { nivel: 3, nombre: "Alta", descripcion: "Casi todos los puntos y toda la trayectoria avalada." },
   ];
@@ -52,6 +52,19 @@ const Confianza = (() => {
   // Perfil verificado según los datos de partida (evita bucles)
   function verificadoBase(profesional) {
     return profesional.trayectoria.some((etapa) => etapa.avales.length > 0);
+  }
+
+  // Verificación de entrada (v0.7.1): para quien aún no tiene avales.
+  // Perfil completo + CV subido = nivel Básica, suficiente para becas y prácticas.
+  function verificacionEntrada(profesional) {
+    const campos = [
+      { id: "resumen", texto: "Resumen profesional", hecho: Boolean(profesional.resumen) },
+      { id: "competencias", texto: "Al menos 3 competencias", hecho: (profesional.competencias || []).length >= 3 },
+      { id: "idiomas", texto: "Idiomas", hecho: (profesional.idiomas || []).length >= 1 },
+      { id: "formacion", texto: "Formación", hecho: (profesional.formacion || []).length >= 1 },
+      { id: "cv", texto: "Currículum (CV) subido", hecho: Boolean(profesional.cv) },
+    ];
+    return { campos, ok: campos.every((c) => c.hecho), cv: Boolean(profesional.cv) };
   }
 
   /* ----- Perfil efectivo (datos + lo que hizo el usuario) ---- */
@@ -123,7 +136,12 @@ const Confianza = (() => {
     if (porcentaje >= 50 && actualAvalada) nivel = 2;
     if (porcentaje >= 80 && todasAvaladas) nivel = 3;
 
-    return { ...NIVELES[nivel], puntos, maximo, porcentaje, etapas, todasAvaladas, actualAvalada };
+    // Verificación de entrada: solo sube de 0 a 1 (no sustituye a los avales)
+    const entrada = verificacionEntrada(profesional);
+    const porEntrada = nivel === 0 && entrada.ok;
+    if (porEntrada) nivel = 1;
+
+    return { ...NIVELES[nivel], puntos, maximo, porcentaje, etapas, todasAvaladas, actualAvalada, entrada, porEntrada };
   }
 
   // Atajo: calcular por id
@@ -261,6 +279,7 @@ const Confianza = (() => {
     PUNTOS_POR_ETAPA,
     perfil,
     calcular,
+    verificacionEntrada,
     de,
     siguientePaso,
     candidatos,
